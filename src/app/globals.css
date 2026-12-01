@@ -27,6 +27,7 @@
   --color-text: var(--text);
   --color-line: var(--line);
   --color-line-dashed: var(--line-dashed);
+  --color-placeholder: var(--placeholder);
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-strong: var(--strong);
@@ -124,9 +125,9 @@ html {
 
 :root {
   --background: #ffffff;
-  --foreground: #101828;
+  --foreground: var(--ink);
   --card: #ffffff;
-  --card-foreground: #101828;
+  --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: #101828;
   --primary: #4f39f6;
@@ -144,6 +145,7 @@ html {
   --text: #475467;
   --line: #e4e7ec;
   --line-dashed: #c0c5cf;
+  --placeholder: #98a2b3;
   --page: #f7f8fa;
   --surface: #ffffff;
   --strong: #0f6b4c;
@@ -170,9 +172,9 @@ html {
   --accent: #f7f8fa;
   --accent-foreground: #101828;
   --destructive: #d92d20;
-  --border: #e4e7ec;
-  --input: #e4e7ec;
-  --ring: #4f39f6;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--primary);
   --chart-1: #4f39f6;
   --chart-2: #0f6b4c;
   --chart-3: #8b5cf6;
@@ -217,6 +219,16 @@ html {
   padding-inline: var(--gutter-mobile);
   @media (min-width: 641px) {
     padding-inline: var(--gutter);
+  }
+}
+
+@utility console-container {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter-mobile) 3rem;
+  @media (min-width: 961px) {
+    padding: 2rem 2rem 3rem;
   }
 }
 

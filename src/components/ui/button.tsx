@@ -25,12 +25,12 @@ const buttonVariants = cva(
         default:
           "h-10 gap-2 px-5 text-sm max-sm:h-11 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
         xs: "h-8 gap-1 px-3 text-sm in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-9 gap-1.5 px-4 text-sm in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-3.5 has-data-[icon=inline-start]:pl-3.5",
+        sm: "h-9 gap-1.5 px-4 text-sm max-sm:min-h-11 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-3.5 has-data-[icon=inline-start]:pl-3.5",
         lg: "h-11 gap-2 px-6 text-md has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5",
         icon: "size-10 max-sm:size-11",
         "icon-xs":
           "size-8 in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-sm": "size-9 in-data-[slot=button-group]:rounded-md",
+        "icon-sm": "size-9 max-sm:size-11 in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-11",
       },
     },
