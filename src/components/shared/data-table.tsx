@@ -29,7 +29,7 @@ export function Th({ className, ...props }: React.ComponentProps<"th">) {
     <th
       scope="col"
       className={cn(
-        "border-y border-line bg-page px-4 py-3 text-left text-xs font-semibold tracking-[0.06em] whitespace-nowrap text-muted-foreground uppercase sm:px-5",
+        "border-y border-line bg-page px-4 py-3 text-left text-xs font-semibold whitespace-nowrap text-muted-foreground sm:px-5",
         className,
       )}
       {...props}

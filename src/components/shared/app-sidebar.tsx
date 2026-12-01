@@ -202,7 +202,7 @@ export function AppSidebar(props: AppSidebarProps) {
     <>
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 bg-night transition-[width] duration-200 min-[961px]:block",
+          "sticky top-0 hidden h-screen shrink-0 bg-night transition-[width] duration-(--duration-base) min-[961px]:block",
           collapsed ? "w-19" : "w-66",
         )}
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +13,7 @@ import { MATCH_BAND_LABELS, ScoreCell } from "@/components/shared/match-score";
 import { ApplicationStatusPill } from "@/components/shared/status-pill";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Select } from "@/components/ui/select";
 import { useApplications } from "@/hooks/use-applications";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useListings } from "@/hooks/use-listings";
@@ -69,7 +70,7 @@ function SelectField({
   value,
   onChange,
   className,
-  children,
+  options,
 }: {
   id: string;
   label: string;
@@ -77,7 +78,7 @@ function SelectField({
   value: string;
   onChange: (value: string) => void;
   className?: string;
-  children: React.ReactNode;
+  options: { value: string; label: string }[];
 }) {
   return (
     <div className={cn("space-y-1.5", className)}>
@@ -88,20 +89,7 @@ function SelectField({
       ) : (
         <FieldLabel htmlFor={id}>{label}</FieldLabel>
       )}
-      <div className="relative">
-        <select
-          id={id}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          className={cn(FIELD_CLASS, "appearance-none pr-10")}
-        >
-          {children}
-        </select>
-        <ChevronDown
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
-        />
-      </div>
+      <Select id={id} value={value} onValueChange={onChange} options={options} />
     </div>
   );
 }
@@ -112,14 +100,14 @@ function EmptyCard({
   action,
 }: {
   title: string;
-  message: string;
+  message?: string;
   action?: React.ReactNode;
 }) {
   return (
     <Card className="gap-0 py-0">
       <div className="px-5 py-12 text-center">
         <h3 className="mb-2 text-base font-semibold">{title}</h3>
-        <p className="mb-4">{message}</p>
+        {message && <p className="mb-4">{message}</p>}
         {action}
       </div>
     </Card>
@@ -321,7 +309,7 @@ function ApplicantsContent({
   function handleListingChange(id: string) {
     setSearchInput("");
     lastPushedQ.current = "";
-    replaceUrl({ listing: id, ...DEFAULT_STATE });
+    replaceUrl({ listing: id, ...DEFAULT_STATE, sort: state.sort });
   }
 
   function clearFilters() {
@@ -340,14 +328,11 @@ function ApplicantsContent({
           label="Listing"
           value={listing.id}
           onChange={handleListingChange}
-        >
-          {listings.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.title}
-              {LISTING_STATUS_SUFFIX[option.status] ?? ""}
-            </option>
-          ))}
-        </SelectField>
+          options={listings.map((option) => ({
+            value: option.id,
+            label: `${option.title}${LISTING_STATUS_SUFFIX[option.status] ?? ""}`,
+          }))}
+        />
         <div className="space-y-1.5">
           <FieldLabel htmlFor="applicants-search">Search</FieldLabel>
           <div className="relative">
@@ -379,7 +364,7 @@ function ApplicantsContent({
               aria-pressed={pressed}
               onClick={() => navigate({ status: filter.value })}
               className={cn(
-                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
+                "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors max-sm:h-11",
                 pressed
                   ? "border-primary bg-primary-soft text-primary"
                   : "border-line bg-white hover:border-muted-foreground",
@@ -388,7 +373,10 @@ function ApplicantsContent({
               {filter.label}
               {total !== undefined && (
                 <small
-                  className={cn("font-medium", pressed ? "text-primary" : "text-muted-foreground")}
+                  className={cn(
+                    "text-xs font-medium tabular-nums",
+                    pressed ? "text-primary" : "text-muted-foreground",
+                  )}
                 >
                   {total}
                 </small>
@@ -405,6 +393,11 @@ function ApplicantsContent({
             : `${itemCount} ${itemCount === 1 ? "applicant" : "applicants"}`}
         </p>
         <div className="flex flex-wrap gap-3">
+          {filtersActive && (
+            <Button variant="ghost" size="sm" onClick={clearFilters}>
+              Clear filters
+            </Button>
+          )}
           <SelectField
             id="applicants-band"
             label="Filter by band"
@@ -412,14 +405,11 @@ function ApplicantsContent({
             value={state.band ?? ""}
             onChange={(value) => navigate({ band: BAND_VALUES.find((band) => band === value) })}
             className="min-w-44"
-          >
-            <option value="">All bands</option>
-            {BAND_VALUES.map((band) => (
-              <option key={band} value={band}>
-                {MATCH_BAND_LABELS[band]}
-              </option>
-            ))}
-          </SelectField>
+            options={[
+              { value: "", label: "All bands" },
+              ...BAND_VALUES.map((band) => ({ value: band, label: MATCH_BAND_LABELS[band] })),
+            ]}
+          />
           <SelectField
             id="applicants-sort"
             label="Sort"
@@ -429,13 +419,8 @@ function ApplicantsContent({
               navigate({ sort: SORT_VALUES.find((sort) => sort === value) ?? "match" })
             }
             className="min-w-48"
-          >
-            {SORT_VALUES.map((sort) => (
-              <option key={sort} value={sort}>
-                {SORT_LABELS[sort]}
-              </option>
-            ))}
-          </SelectField>
+            options={SORT_VALUES.map((sort) => ({ value: sort, label: SORT_LABELS[sort] }))}
+          />
         </div>
       </div>
 
@@ -452,7 +437,6 @@ function ApplicantsContent({
           filtersActive ? (
             <EmptyCard
               title="No applicants found"
-              message="Try another filter, or clear the search."
               action={
                 <Button variant="outline" size="sm" onClick={clearFilters}>
                   Clear filters
@@ -460,10 +444,7 @@ function ApplicantsContent({
               }
             />
           ) : (
-            <EmptyCard
-              title="No applicants yet"
-              message="Applicants show up here after they apply to this listing."
-            />
+            <EmptyCard title="No applicants yet" />
           )
         ) : (
           <ApplicantsTable

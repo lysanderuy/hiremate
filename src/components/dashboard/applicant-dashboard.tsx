@@ -115,7 +115,7 @@ function StatCard({
           <b className="mt-1 flex items-center gap-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink tabular-nums">
             {value}
           </b>
-          <small className="mt-1 text-muted-foreground">{hint}</small>
+          <small className="mt-1 text-chip text-muted-foreground">{hint}</small>
         </>
       )}
     </Card>
@@ -224,8 +224,8 @@ function YourResume({ data }: { data: ApplicantDashboardResponse | undefined }) 
     body = (
       <>
         <p className="mb-3">
-          <b className="text-ink">{data.resume.skillCount} skills found.</b> They are used to work
-          out your matches.
+          <b className="font-semibold text-ink">{data.resume.skillCount} skills found.</b> They are
+          used to work out your matches.
         </p>
         {skills.length > 0 && <SkillChips skills={skills} max={MAX_SKILLS_SHOWN} />}
       </>
@@ -272,7 +272,7 @@ function BestMatches({
             >
               <span className="min-w-0">
                 <b className="block font-semibold break-words text-ink">{job.title}</b>
-                <small className="text-muted-foreground">
+                <small className="text-chip text-muted-foreground">
                   {job.companyName} &middot; {job.location}
                 </small>
               </span>
@@ -364,7 +364,6 @@ export function ApplicantDashboard() {
     <div>
       <PageHeader
         title={firstName ? `Welcome back, ${firstName}` : "Welcome back"}
-        description="Here is where you stand."
         action={
           data && (
             <Link

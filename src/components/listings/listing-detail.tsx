@@ -84,7 +84,7 @@ export function ListingDetail({ id }: { id: string }) {
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
             <div>
-              <b className="block font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink tabular-nums">
+              <b className="block font-display text-3xl leading-tight font-semibold tracking-[-0.02em] text-ink tabular-nums">
                 {listing.applicantCount}
               </b>
               <span className="text-sm text-muted-foreground">Applicants</span>

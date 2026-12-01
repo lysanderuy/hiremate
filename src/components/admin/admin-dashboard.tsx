@@ -23,7 +23,7 @@ const LINK_CLASS = "text-sm font-medium text-primary hover:underline";
 function CardHead({ title, aside }: { title: string; aside?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 px-5 pt-5 pb-3">
-      <h2 className="font-display text-lg font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+      <h2 className="font-display text-base font-semibold tracking-[-0.01em] text-ink">{title}</h2>
       {aside}
     </div>
   );
@@ -58,7 +58,7 @@ function AttentionRow({
     <div className="grid grid-cols-[48px_1fr_88px] items-center gap-4 border-t border-line px-5 py-3.5 max-[640px]:grid-cols-[40px_1fr] max-[640px]:gap-y-2 max-[640px]:px-4">
       <b
         className={cn(
-          "font-display text-[1.75rem] leading-none font-semibold tracking-[-0.03em] tabular-nums",
+          "font-display text-3xl leading-none font-semibold tracking-[-0.03em] tabular-nums",
           count > 0 ? "text-ink" : "text-muted-foreground",
         )}
       >
@@ -121,7 +121,7 @@ function StatTile({ label, children }: { label: string; children: React.ReactNod
   return (
     <Card className="gap-2 p-4 min-[641px]:p-5">
       <span className="text-muted-foreground">{label}</span>
-      <div className="flex flex-wrap items-baseline gap-2 font-display text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-ink tabular-nums min-[641px]:text-[2rem]">
+      <div className="flex flex-wrap items-baseline gap-2 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.03em] text-ink tabular-nums">
         {children}
       </div>
     </Card>
@@ -176,7 +176,7 @@ function StatTiles({ data }: { data: AdminDashboardResponse | undefined }) {
 
 function RowsLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-end border-t border-line px-5 pt-4 pb-2 font-display text-chip font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+    <div className="flex items-end border-t border-line px-5 pt-4 pb-2 text-chip font-semibold text-muted-foreground">
       {children}
     </div>
   );
@@ -294,7 +294,9 @@ function MatchBandsCard({ data }: { data: AdminDashboardResponse }) {
           <div key={band} className="grid grid-cols-[80px_1fr_40px] items-center gap-4 py-2.5">
             <Badge variant={band}>{MATCH_BAND_LABELS[band]}</Badge>
             <Bar percent={total > 0 ? (data.matchBands[band] / total) * 100 : 0} />
-            <b className="text-right text-ink tabular-nums">{data.matchBands[band]}</b>
+            <b className="text-right font-semibold text-ink tabular-nums">
+              {data.matchBands[band]}
+            </b>
           </div>
         ))}
         <p className="mt-3 text-chip text-muted-foreground">

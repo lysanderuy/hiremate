@@ -7,7 +7,7 @@ export default async function AdministratorProfilePage() {
 
   return (
     <div>
-      <PageHeader title="Profile" description="Your account details." />
+      <PageHeader title="Profile" />
       <AccountProfile roleLabel="Administrator" />
     </div>
   );

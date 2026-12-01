@@ -27,11 +27,7 @@ export function Faq() {
     <section id="faq" className="section-screen bg-page">
       <div className="site-container grid grid-cols-1 items-start gap-12 min-[961px]:grid-cols-[0.8fr_1.2fr] min-[961px]:gap-18 *:min-w-0">
         <div>
-          <p className="eyebrow">Questions</p>
           <h2 className="text-section font-semibold">Things people ask</h2>
-          <p className="mt-3 text-lead">
-            Short answers about the score, your resume and who sees what.
-          </p>
         </div>
         <div>
           {questions.map((item, index) => (

@@ -134,16 +134,7 @@ function ProfileFields({ initialName, email, jobTitle, initialCompany }: Profile
 
       <div className="grid gap-1.5">
         <FieldLabel htmlFor="profile-email">Email</FieldLabel>
-        <input
-          id="profile-email"
-          value={email}
-          readOnly
-          aria-describedby="profile-email-help"
-          className={FIELD_CLASS}
-        />
-        <p id="profile-email-help" className="text-xs text-muted-foreground">
-          Your email is your login and cannot be changed here.
-        </p>
+        <input id="profile-email" value={email} readOnly className={FIELD_CLASS} />
       </div>
 
       <div className="grid gap-1.5">
@@ -183,7 +174,7 @@ function ProfileFields({ initialName, email, jobTitle, initialCompany }: Profile
         </p>
       )}
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         {saved && (
           <p role="status" className="text-sm text-ink">
             Profile saved.

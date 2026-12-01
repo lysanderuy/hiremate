@@ -29,10 +29,10 @@ export default function GlobalError({
         }}
       >
         <h1 style={{ margin: 0, color: "#101828", fontSize: "26px", fontWeight: 600 }}>
-          Something went wrong
+          This page could not be loaded
         </h1>
         <p style={{ margin: "12px 0 0", maxWidth: "24rem", color: "#667085" }}>
-          This page could not be loaded. Try again. If it keeps happening, come back later.
+          Try again. If it keeps happening, come back later.
         </p>
         {error.digest && (
           <p style={{ margin: "12px 0 0", fontSize: "12px", color: "#667085" }}>

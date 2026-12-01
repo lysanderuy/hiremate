@@ -114,7 +114,7 @@ function YourListings() {
               >
                 <span className="min-w-0">
                   <b className="block font-semibold break-words text-ink">{listing.title}</b>
-                  <small className="text-muted-foreground">
+                  <small className="text-chip text-muted-foreground">
                     {listing.applicantCount}{" "}
                     {listing.applicantCount === 1 ? "applicant" : "applicants"}
                     {listing.topMatchScore !== null && ` · Top match ${listing.topMatchScore}/100`}
@@ -150,9 +150,7 @@ function RecentApplications({
   } else if (errorMessage || !items) {
     body = <SectionMessage message={errorMessage ?? "Could not load applications."} isError />;
   } else if (items.length === 0) {
-    body = (
-      <SectionMessage message="No applications yet. They show up here as soon as someone applies." />
-    );
+    body = <SectionMessage message="No applications yet." />;
   } else {
     body = (
       <DataTable label="Recent applications" className="min-w-0">
@@ -219,7 +217,6 @@ export function RecruiterDashboard({ name }: { name: string }) {
     <div>
       <PageHeader
         title={`Welcome back, ${firstName}`}
-        description="Here is what is happening with your listings."
         action={
           <div className="flex flex-wrap gap-3">
             <ExportApplicationsButton />

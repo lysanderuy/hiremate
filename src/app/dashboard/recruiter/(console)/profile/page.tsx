@@ -7,10 +7,7 @@ export default async function RecruiterProfilePage() {
 
   return (
     <div>
-      <PageHeader
-        title="Profile"
-        description="Update your name and the company shown on your listings."
-      />
+      <PageHeader title="Profile" />
       <div className="max-w-190 rounded-xl border border-line bg-white p-5 shadow-sm sm:p-8">
         <ProfileForm />
       </div>

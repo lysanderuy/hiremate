@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +8,7 @@ import { SkillPicker } from "@/components/listings/skill-picker";
 import { DiscardGuardLink } from "@/components/shared/discard-guard-link";
 import { FIELD_CLASS, FieldLabel } from "@/components/shared/field-label";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { useCreateListing } from "@/hooks/use-create-listing";
 import { useCompany } from "@/hooks/use-company";
 import { useUpdateListing } from "@/hooks/use-update-listing";
@@ -253,27 +253,20 @@ export function ListingForm({ mode, listing }: ListingFormProps) {
                   required
                   error={errors.employmentType}
                 >
-                  <div className="relative">
-                    <select
-                      id="employmentType"
-                      name="employmentType"
-                      value={employmentType}
-                      onChange={(event) => setEmploymentType(event.target.value as EmploymentType)}
-                      aria-invalid={Boolean(errors.employmentType)}
-                      aria-describedby={errors.employmentType ? "employmentType-error" : undefined}
-                      className={cn(FIELD_CLASS, "appearance-none pr-10")}
-                    >
-                      {EMPLOYMENT_TYPES.map((type) => (
-                        <option key={type} value={type}>
-                          {EMPLOYMENT_TYPE_LABELS[type]}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
-                    />
-                  </div>
+                  <Select
+                    id="employmentType"
+                    name="employmentType"
+                    value={employmentType}
+                    onValueChange={(value) => setEmploymentType(value as EmploymentType)}
+                    options={EMPLOYMENT_TYPES.map((type) => ({
+                      value: type,
+                      label: EMPLOYMENT_TYPE_LABELS[type],
+                    }))}
+                    disabled={isRemoved || pending}
+                    required
+                    aria-invalid={Boolean(errors.employmentType)}
+                    aria-describedby={errors.employmentType ? "employmentType-error" : undefined}
+                  />
                 </Field>
               </div>
             </div>
@@ -412,7 +405,7 @@ export function ListingForm({ mode, listing }: ListingFormProps) {
         aria-label="Listing preview"
         className="rounded-xl border border-line bg-white p-5 shadow-sm min-[1101px]:sticky min-[1101px]:top-6"
       >
-        <h2 className="mb-4 font-sans text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+        <h2 className="mb-4 font-sans text-xs font-semibold tracking-normal text-muted-foreground">
           How applicants see it
         </h2>
         <p className="font-display text-base font-semibold break-words text-ink">

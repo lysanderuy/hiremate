@@ -38,10 +38,7 @@ export function AccountProfile({ roleLabel }: { roleLabel: string }) {
       <PasswordCard email={email} />
       <Card className="gap-0 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-base font-semibold">Log out</h2>
-            <p className="mt-1">End your session on this device.</p>
-          </div>
+          <h2 className="text-base font-semibold">Log out</h2>
           <LogoutButton className="inline-flex h-10 items-center gap-2 px-5 font-semibold">
             <LogOut className="size-4" aria-hidden="true" />
             Log out
@@ -98,7 +95,7 @@ function IdentityCard({ initialName, email, memberSince, roleLabel }: IdentityCa
       <div className="flex items-center gap-3 border-b border-line pb-5">
         <Avatar name={shownName} className="size-12 text-base" />
         <div className="min-w-0">
-          <b className="block break-words text-ink">{shownName}</b>
+          <b className="block font-semibold break-words text-ink">{shownName}</b>
           <span className="text-muted-foreground">{roleLabel}</span>
         </div>
       </div>
@@ -132,16 +129,7 @@ function IdentityCard({ initialName, email, memberSince, roleLabel }: IdentityCa
 
         <div className="grid gap-1.5">
           <FieldLabel htmlFor="account-email">Email</FieldLabel>
-          <input
-            id="account-email"
-            value={email}
-            readOnly
-            aria-describedby="account-email-help"
-            className={FIELD_CLASS}
-          />
-          <p id="account-email-help" className="text-xs text-muted-foreground">
-            Your email is your login and cannot be changed here.
-          </p>
+          <input id="account-email" value={email} readOnly className={FIELD_CLASS} />
         </div>
 
         <dl className="grid gap-1">
@@ -194,10 +182,7 @@ function PasswordCard({ email }: { email: string }) {
   return (
     <Card className="gap-0 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base font-semibold">Password</h2>
-          <p className="mt-1">We email you a link to set a new password.</p>
-        </div>
+        <h2 className="text-base font-semibold">Password</h2>
         <Button type="button" variant="outline" onClick={handleSend} disabled={sending}>
           <Mail aria-hidden="true" />
           {sending ? "Sending..." : "Send reset link"}

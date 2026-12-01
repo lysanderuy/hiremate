@@ -69,7 +69,7 @@ const asideCopy: Record<UserRole, { headline: string; sub: string }> = {
   },
   recruiter: {
     headline: "Start with the best matches.",
-    sub: "Post a listing and see applicants ranked by fit, with the skill gaps for each.",
+    sub: "Post a listing and see applicants ranked by fit, with missing skills for each.",
   },
 };
 

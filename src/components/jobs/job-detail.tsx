@@ -6,7 +6,6 @@ import { useState } from "react";
 
 import { ApplyDialog } from "@/components/jobs/apply-dialog";
 import { JOBS_PATH } from "@/components/jobs/job-card";
-import { JobLogo } from "@/components/jobs/job-logo";
 import { ChipList } from "@/components/jobs/skill-chips";
 import { MatchAnalysis } from "@/components/shared/match-analysis";
 import { CRUMB_CLASS } from "@/components/shared/page-header";
@@ -63,8 +62,7 @@ export function JobDetail({ id }: { id: string }) {
         <BackLink />
         <Card className="gap-0 py-0">
           <div className="px-5 py-12 text-center">
-            <h2 className="mb-2 text-base font-semibold">This listing is not open.</h2>
-            <p className="mb-4">It may have been closed or removed.</p>
+            <h2 className="mb-4 text-base font-semibold">This listing is not open.</h2>
             <Link href={JOBS_PATH} className={buttonVariants({ variant: "outline", size: "sm" })}>
               Back to jobs
             </Link>
@@ -231,17 +229,14 @@ export function JobDetail({ id }: { id: string }) {
       <div className="grid items-start gap-5 min-[1100px]:grid-cols-[minmax(0,1fr)_21.25rem]">
         <div className="grid min-w-0 gap-5">
           <Card className={CARD_CLASS}>
-            <div className="flex items-start gap-4">
-              <JobLogo company={listing.companyName} className="size-14 text-xl" />
-              <div className="min-w-0">
-                <h1 className="text-xl font-semibold break-words sm:text-2xl">{listing.title}</h1>
-                <p className="mt-1">{listing.companyName}</p>
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
-                  <span>{listing.location}</span>
-                  <span>{EMPLOYMENT_TYPE_LABELS[listing.employmentType]}</span>
-                  <span>{formatSalaryRange(listing.salaryMin, listing.salaryMax)}</span>
-                  <span>{formatPostedAgo(listing.createdAt)}</span>
-                </div>
+            <div className="min-w-0">
+              <h1 className="text-xl font-semibold break-words sm:text-2xl">{listing.title}</h1>
+              <p className="mt-1">{listing.companyName}</p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
+                <span>{listing.location}</span>
+                <span>{EMPLOYMENT_TYPE_LABELS[listing.employmentType]}</span>
+                <span>{formatSalaryRange(listing.salaryMin, listing.salaryMax)}</span>
+                <span>{formatPostedAgo(listing.createdAt)}</span>
               </div>
             </div>
           </Card>

@@ -26,8 +26,7 @@ type MatchAnalysisProps = {
   className?: string;
 };
 
-const EYEBROW_CLASS =
-  "mb-3 text-xs font-semibold tracking-[0.06em] text-muted-foreground uppercase";
+const EYEBROW_CLASS = "mb-3 font-sans text-xs font-semibold tracking-normal text-muted-foreground";
 
 function SkillGroup({
   title,

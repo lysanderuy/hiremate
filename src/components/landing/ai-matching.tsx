@@ -39,7 +39,7 @@ export function AiMatching() {
           <h2 className="text-section font-semibold">Understanding your match in plain language</h2>
           <p className="mt-3 text-lead">
             Every score is out of 100 and comes with its reasons. You see the skills you match, the
-            ones you lack, and what the number means.
+            missing skills, and what the number means.
           </p>
           <ul aria-label="Score bands" className="mt-8 grid gap-3">
             {bands.map((band) => (

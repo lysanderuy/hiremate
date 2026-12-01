@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -19,6 +19,7 @@ import { FIELD_CLASS } from "@/components/shared/field-label";
 import { TablePager } from "@/components/shared/table-pager";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Select } from "@/components/ui/select";
 import { useAdminUsers } from "@/hooks/use-admin-users";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useProfile } from "@/hooks/use-profile";
@@ -36,31 +37,20 @@ function SelectField({
   label,
   value,
   onChange,
-  children,
+  options,
 }: {
   id: string;
   label: string;
   value: string;
   onChange: (value: string) => void;
-  children: React.ReactNode;
+  options: { value: string; label: string }[];
 }) {
   return (
     <div className="relative min-w-44 max-sm:min-w-35 max-sm:flex-1">
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className={cn(FIELD_CLASS, "h-12 appearance-none pr-10 sm:text-base")}
-      >
-        {children}
-      </select>
-      <ChevronDown
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
-      />
+      <Select id={id} value={value} onValueChange={onChange} options={options} />
     </div>
   );
 }
@@ -161,7 +151,7 @@ export function UsersView() {
               setPage(1);
             }}
             placeholder="Search by name or email"
-            className={cn(FIELD_CLASS, "h-12 pl-10.5 sm:text-base")}
+            className={cn(FIELD_CLASS, "pl-10.5")}
           />
         </div>
         <SelectField
@@ -172,14 +162,11 @@ export function UsersView() {
             setRole(APP_ROLES.find((item) => item === value));
             setPage(1);
           }}
-        >
-          <option value="">All roles</option>
-          {APP_ROLES.map((value) => (
-            <option key={value} value={value}>
-              {ROLE_LABELS[value]}
-            </option>
-          ))}
-        </SelectField>
+          options={[
+            { value: "", label: "All roles" },
+            ...APP_ROLES.map((value) => ({ value, label: ROLE_LABELS[value] })),
+          ]}
+        />
         <SelectField
           id="users-status"
           label="Filter by status"
@@ -188,14 +175,16 @@ export function UsersView() {
             setStatus(ACCOUNT_STATUSES.find((item) => item === value));
             setPage(1);
           }}
-        >
-          <option value="">All statuses</option>
-          {ACCOUNT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {ACCOUNT_STATUS_LABELS[value]}
-            </option>
-          ))}
-        </SelectField>
+          options={[
+            { value: "", label: "All statuses" },
+            ...ACCOUNT_STATUSES.map((value) => ({ value, label: ACCOUNT_STATUS_LABELS[value] })),
+          ]}
+        />
+        {(search || role || status) && (
+          <Button variant="ghost" size="sm" onClick={clearFilters}>
+            Clear filters
+          </Button>
+        )}
       </div>
 
       {isPending ? (
@@ -210,10 +199,9 @@ export function UsersView() {
         <Card className="gap-0 py-0">
           {data.items.length === 0 ? (
             <div className="px-5 py-12 text-center">
-              <h3 className="mb-2 font-display text-lg font-semibold text-ink">
-                No users match your search
+              <h3 className="mb-4 font-display text-base font-semibold text-ink">
+                No users match your filters
               </h3>
-              <p className="mb-4">Try another name, role or status.</p>
               <Button type="button" variant="outline" onClick={clearFilters}>
                 Clear filters
               </Button>

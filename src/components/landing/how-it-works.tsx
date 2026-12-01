@@ -18,7 +18,7 @@ const steps = [
   {
     number: "04",
     title: "See your score, then apply",
-    description: "Every listing shows your score and the skills you lack. Apply where you fit.",
+    description: "See your score and missing skills on each listing.",
   },
 ];
 
@@ -29,7 +29,7 @@ export function HowItWorks() {
         <div className="mx-auto mb-10 max-w-[640px] text-center">
           <p className="eyebrow text-on-primary-eyebrow">How it works</p>
           <h2 className="text-section font-semibold text-white">
-            From resume to the right job in four steps
+            From resume to match score in four steps
           </h2>
         </div>
         <ol className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">

@@ -78,16 +78,15 @@ async function listAdminListings({
     const match = or(ilike(jobs.title, pattern), ilike(companies.name, pattern));
     if (match) searchConditions.push(match);
   }
-  const conditions = [...searchConditions];
-  if (status) conditions.push(eq(jobs.status, status));
+  const filterConditions = [...searchConditions];
   if (noApplications) {
-    conditions.push(
+    filterConditions.push(
       eq(jobs.status, "open"),
       sql`not exists (select 1 from ${applications} where ${applications.jobId} = ${jobs.id})`,
     );
   }
-  if (preparing) conditions.push(eq(jobs.matchReady, false));
-  const where = and(...conditions);
+  if (preparing) filterConditions.push(eq(jobs.matchReady, false));
+  const where = and(...filterConditions, status ? eq(jobs.status, status) : undefined);
 
   const [rows, [totals], statusCounts] = await Promise.all([
     db
@@ -108,7 +107,7 @@ async function listAdminListings({
       .select({ status: jobs.status, total: count() })
       .from(jobs)
       .innerJoin(companies, eq(companies.id, jobs.companyId))
-      .where(and(...searchConditions))
+      .where(and(...filterConditions))
       .groupBy(jobs.status),
   ]);
 

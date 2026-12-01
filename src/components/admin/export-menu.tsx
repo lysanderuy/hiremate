@@ -13,9 +13,9 @@ import { useExportCsv } from "@/hooks/use-export-csv";
 import { useToastStore } from "@/stores/toast.store";
 
 const EXPORTS = [
-  { kind: "users", label: "Users" },
-  { kind: "listings", label: "Listings" },
-  { kind: "applications", label: "Applications" },
+  { kind: "users", label: "All users" },
+  { kind: "listings", label: "All listings" },
+  { kind: "applications", label: "All applications" },
 ] as const;
 
 export function ExportMenu() {

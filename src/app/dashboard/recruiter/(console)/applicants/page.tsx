@@ -18,10 +18,7 @@ export default async function RecruiterApplicantsPage({
 
   return (
     <div>
-      <PageHeader
-        title="Applicants"
-        description="Ranked by how well each resume fits the listing."
-      />
+      <PageHeader title="Applicants" />
       <Suspense fallback={null}>
         <ApplicantsView initialListingId={parsed.success ? parsed.data : undefined} />
       </Suspense>

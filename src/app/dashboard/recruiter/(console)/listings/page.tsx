@@ -13,7 +13,6 @@ export default async function RecruiterListingsPage() {
     <div>
       <PageHeader
         title="Listings"
-        description="Create and manage your listings."
         action={
           <Link href="/dashboard/recruiter/listings/new" className={buttonVariants({ size: "sm" })}>
             <Plus aria-hidden="true" />

@@ -24,7 +24,7 @@ export function ExportApplicationsButton() {
       }
     >
       <Download aria-hidden="true" />
-      {exportCsv.isPending ? "Exporting..." : "Export applications"}
+      {exportCsv.isPending ? "Exporting..." : "Export all applications"}
     </Button>
   );
 }

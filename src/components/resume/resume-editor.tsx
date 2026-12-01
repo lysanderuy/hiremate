@@ -10,7 +10,7 @@ import { checkPdfFile } from "@/lib/resume/client-file";
 
 import { ResumeCallout } from "./resume-callout";
 import { ResumeDropzone } from "./resume-dropzone";
-import { SkillsFoundCard, WhatWeDoCard } from "./resume-side-cards";
+import { SkillsFoundCard } from "./resume-side-cards";
 
 export function ResumeEditor() {
   const { data, isPending, error } = useResume();
@@ -65,9 +65,9 @@ export function ResumeEditor() {
             onFile={handleFile}
           />
           <p className="text-xs text-muted-foreground">
-            {data
-              ? "Uploading a new PDF replaces your current resume. Your existing applications keep the resume you sent with them."
-              : "We keep your PDF so you and the recruiters you apply to can open it. We also read it for skills."}
+            Only recruiters you apply to can view your resume.
+            {data &&
+              " Uploading a new PDF replaces your current resume. Existing applications keep the resume you sent."}
           </p>
           {data && (
             <a
@@ -83,7 +83,6 @@ export function ResumeEditor() {
 
         <div className="grid gap-4">
           <SkillsFoundCard resume={data} />
-          <WhatWeDoCard />
         </div>
       </div>
     </>

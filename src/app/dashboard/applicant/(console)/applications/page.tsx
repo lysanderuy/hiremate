@@ -13,7 +13,6 @@ export default async function ApplicantApplicationsPage() {
     <div>
       <PageHeader
         title="My applications"
-        description="Track the status of every application you sent."
         action={
           <Link
             href="/dashboard/applicant/jobs"

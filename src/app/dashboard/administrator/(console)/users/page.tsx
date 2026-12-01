@@ -7,7 +7,7 @@ export default async function AdministratorUsersPage() {
 
   return (
     <div>
-      <PageHeader title="Users" description="Search, suspend and reactivate accounts." />
+      <PageHeader title="Users" />
       <UsersView />
     </div>
   );

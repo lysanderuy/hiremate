@@ -15,7 +15,7 @@ export default async function EditListingPage({ params }: { params: Promise<{ id
         <ArrowLeft className="size-4.5" aria-hidden="true" />
         Listings
       </DiscardGuardLink>
-      <PageHeader title="Edit listing" description="Update the details applicants see." />
+      <PageHeader title="Edit listing" />
       <ListingEdit id={id} />
     </div>
   );

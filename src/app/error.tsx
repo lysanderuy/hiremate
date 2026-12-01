@@ -26,9 +26,9 @@ export default function ErrorPage({
       </div>
       <div className="flex flex-1 flex-col items-center justify-center px-4 pb-24 text-center">
         <p className="eyebrow">Error</p>
-        <h1 className="text-auth-h1 font-semibold">Something went wrong</h1>
+        <h1 className="text-auth-h1 font-semibold">This page could not be loaded</h1>
         <p className="mt-3 max-w-sm text-muted-foreground">
-          This page could not be loaded. Try again. If it keeps happening, come back later.
+          Try again. If it keeps happening, come back later.
         </p>
         {error.digest && (
           <p className="mt-3 text-xs text-muted-foreground">Error ID: {error.digest}</p>

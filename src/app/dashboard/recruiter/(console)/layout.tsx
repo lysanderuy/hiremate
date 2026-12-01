@@ -11,9 +11,7 @@ export default async function RecruiterConsoleLayout({ children }: { children: R
       <RecruiterSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <RecruiterTopBar />
-        <main className="mx-auto w-full max-w-310 flex-1 px-4 pt-5 pb-12 min-[961px]:p-8 min-[961px]:pb-12">
-          {children}
-        </main>
+        <main className="console-container flex-1">{children}</main>
       </div>
     </div>
   );

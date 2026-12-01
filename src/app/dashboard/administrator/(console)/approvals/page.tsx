@@ -7,10 +7,7 @@ export default async function AdministratorApprovalsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Approvals"
-        description="Review recruiter accounts waiting for approval. Oldest first."
-      />
+      <PageHeader title="Approvals" description="Oldest requests first." />
       <ApprovalsView />
     </div>
   );

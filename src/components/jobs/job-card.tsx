@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { ChipList } from "@/components/jobs/skill-chips";
-import { JobLogo } from "@/components/jobs/job-logo";
 import { BAND_TEXT, MATCH_BAND_LABELS } from "@/components/shared/match-score";
 import { ApplicationStatusPill } from "@/components/shared/status-pill";
 import { Badge } from "@/components/ui/badge";
@@ -97,7 +96,6 @@ export function JobCard({ job }: { job: OpenListingSummaryResponse }) {
   return (
     <Card className="relative gap-0 p-5 transition-colors focus-within:border-primary hover:border-muted-foreground">
       <div className="flex flex-wrap items-start gap-4 sm:flex-nowrap">
-        <JobLogo company={job.companyName} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link

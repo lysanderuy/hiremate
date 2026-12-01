@@ -46,7 +46,7 @@ export function ResumeDropzone({ uploading, error, saved, onFile }: ResumeDropzo
         <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary">
           <Upload className="size-5" aria-hidden="true" />
         </span>
-        <b className="text-ink">Upload a PDF</b>
+        <b className="font-semibold text-ink">Upload a PDF</b>
         <span>Drag a text-based PDF here, or click to choose one. PDFs up to 4 MB.</span>
         <input
           type="file"

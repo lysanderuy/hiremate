@@ -9,10 +9,7 @@ export default async function ApplicantJobsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Browse jobs"
-        description="Find open listings and see how well you fit before you apply."
-      />
+      <PageHeader title="Browse jobs" />
       <Suspense fallback={null}>
         <JobsView />
       </Suspense>

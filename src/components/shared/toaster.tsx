@@ -23,7 +23,7 @@ export function Toaster() {
     <div
       role="status"
       className={cn(
-        "pointer-events-none fixed bottom-8 left-1/2 z-70 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-md bg-night px-5 py-3 font-medium text-white shadow-[0_16px_40px_rgba(16,24,40,0.18)] transition duration-200",
+        "pointer-events-none fixed bottom-8 left-1/2 z-70 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-md bg-night px-5 py-3 font-medium text-white shadow-[0_16px_40px_rgba(16,24,40,0.18)] transition duration-(--duration-base)",
         visible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
       )}
     >

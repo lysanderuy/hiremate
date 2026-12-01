@@ -14,10 +14,7 @@ export default async function NewListingPage() {
         <ArrowLeft className="size-4.5" aria-hidden="true" />
         Listings
       </DiscardGuardLink>
-      <PageHeader
-        title="Create job listing"
-        description="Applicants see these details before they apply."
-      />
+      <PageHeader title="Create job listing" />
       <ListingForm mode="create" />
     </div>
   );

@@ -58,10 +58,9 @@ export function ApprovalsView() {
       <Card className="gap-0 py-0">
         {data.length === 0 ? (
           <div className="px-5 py-12 text-center">
-            <h3 className="mb-2 font-display text-lg font-semibold text-ink">
+            <h3 className="mb-2 font-display text-base font-semibold text-ink">
               No recruiters waiting
             </h3>
-            <p>New recruiter sign ups show up here for review.</p>
           </div>
         ) : (
           <DataTable label="Recruiters waiting for approval">

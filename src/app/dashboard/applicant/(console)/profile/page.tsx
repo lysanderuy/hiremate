@@ -7,7 +7,7 @@ export default async function ApplicantProfilePage() {
 
   return (
     <div>
-      <PageHeader title="Profile" description="Your account details." />
+      <PageHeader title="Profile" />
       <ApplicantProfile />
     </div>
   );

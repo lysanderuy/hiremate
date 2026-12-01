@@ -9,7 +9,7 @@ import { TopScore } from "@/components/shared/match-score";
 import { ListingMatchStatus } from "@/components/listings/listing-match-status";
 import { ListingRowMenu } from "@/components/listings/listing-row-menu";
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useListings } from "@/hooks/use-listings";
 import { formatDate, formatSalaryRange } from "@/lib/format";
@@ -67,14 +67,14 @@ export function ListingsTable() {
               aria-pressed={selected}
               onClick={() => setTab(key)}
               className={cn(
-                "h-9 rounded-lg px-4 text-sm font-medium transition-colors",
+                "h-10 rounded-lg px-4 text-sm font-medium transition-colors max-sm:h-11",
                 selected ? "bg-primary-soft text-primary" : "text-text hover:bg-page",
               )}
             >
               {TAB_LABELS[key]}
               <small
                 className={cn(
-                  "ml-1.5 font-medium",
+                  "ml-1.5 text-xs font-medium tabular-nums",
                   selected ? "text-primary" : "text-muted-foreground",
                 )}
               >
@@ -88,16 +88,21 @@ export function ListingsTable() {
       <Card className="gap-0 py-0">
         {rows.length === 0 ? (
           <div className="px-5 py-12 text-center">
-            <h3 className="mb-2 text-base font-semibold">
+            <h3 className="mb-4 text-base font-semibold">
               {data.length === 0
                 ? "No listings yet"
                 : `No ${TAB_LABELS[tab].toLowerCase()} listings`}
             </h3>
-            <p className="mb-4">Listings you create show up here.</p>
-            <Link href={NEW_LISTING_PATH} className={buttonVariants({ size: "sm" })}>
-              <Plus aria-hidden="true" />
-              Create job listing
-            </Link>
+            {data.length === 0 ? (
+              <Link href={NEW_LISTING_PATH} className={buttonVariants({ size: "sm" })}>
+                <Plus aria-hidden="true" />
+                Create job listing
+              </Link>
+            ) : (
+              <Button variant="outline" size="sm" onClick={() => setTab("all")}>
+                Show all listings
+              </Button>
+            )}
           </div>
         ) : (
           <DataTable label="Listings">

@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -8,6 +9,7 @@ import { JobCard } from "@/components/jobs/job-card";
 import { FIELD_CLASS } from "@/components/shared/field-label";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Select } from "@/components/ui/select";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useOpenListings } from "@/hooks/use-open-listings";
 import { useResume } from "@/hooks/use-resume";
@@ -87,8 +89,7 @@ function Results({
       {data.items.length === 0 ? (
         <Card className="gap-0 py-0">
           <div className="px-5 py-12 text-center">
-            <h3 className="mb-2 text-base font-semibold">No listings match your search.</h3>
-            <p className="mb-4">Try a different keyword or clear your filters.</p>
+            <h3 className="mb-4 text-base font-semibold">No listings match your filters.</h3>
             <Button variant="outline" size="sm" onClick={onClear}>
               Clear filters
             </Button>
@@ -152,6 +153,7 @@ export function JobsView() {
   }
 
   useEffect(() => {
+    if (debounced !== inputs) return;
     const current = currentViewState();
     const q = debounced.q.trim();
     const location = debounced.location.trim();
@@ -159,7 +161,20 @@ export function JobsView() {
     if (q === current.q && location === current.location && minPay === current.minPay) return;
     const query = buildQuery({ ...current, q, location, minPay, page: 1 });
     window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
-  }, [debounced, pathname]);
+  }, [debounced, inputs, pathname]);
+
+  useEffect(() => {
+    function syncFromUrl() {
+      const current = currentViewState();
+      setInputs({
+        q: current.q,
+        location: current.location,
+        minPay: current.minPay === undefined ? "" : String(current.minPay),
+      });
+    }
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   function navigate(next: Partial<JobsViewState>) {
     replaceUrl({ ...currentViewState(), page: 1, ...next });
@@ -194,7 +209,7 @@ export function JobsView() {
     <div>
       <div className="mb-4 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-60 flex-1">
+          <div className="relative min-w-0 basis-full sm:min-w-60 sm:flex-1">
             <label htmlFor="jobs-search" className="sr-only">
               Search
             </label>
@@ -229,7 +244,7 @@ export function JobsView() {
                   title={disabled ? BEST_MATCH_HINT : undefined}
                   onClick={() => navigate({ sort: tab.value })}
                   className={cn(
-                    "h-8 rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    "h-10 rounded-lg px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 max-sm:h-11",
                     selected ? "bg-primary-soft text-primary" : "text-text enabled:hover:bg-page",
                   )}
                 >
@@ -258,35 +273,30 @@ export function JobsView() {
             <label htmlFor="jobs-type" className="sr-only">
               Employment type
             </label>
-            <select
+            <Select
               id="jobs-type"
               value={state.type ?? ""}
-              onChange={(event) =>
-                navigate({ type: EMPLOYMENT_TYPES.find((type) => type === event.target.value) })
+              onValueChange={(value) =>
+                navigate({ type: EMPLOYMENT_TYPES.find((type) => type === value) })
               }
-              className={cn(FIELD_CLASS, "appearance-none pr-10")}
-            >
-              <option value="">All types</option>
-              {EMPLOYMENT_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {EMPLOYMENT_TYPE_LABELS[type]}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted-foreground"
+              options={[
+                { value: "", label: "All types" },
+                ...EMPLOYMENT_TYPES.map((type) => ({
+                  value: type,
+                  label: EMPLOYMENT_TYPE_LABELS[type],
+                })),
+              ]}
             />
           </div>
           <div className="relative min-w-40 flex-1 sm:max-w-52">
             <label htmlFor="jobs-min-pay" className="sr-only">
-              Minimum pay per month
+              Desired monthly pay in PHP
             </label>
             <span
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm text-muted-foreground"
             >
-              Min PHP
+              PHP
             </span>
             <input
               id="jobs-min-pay"
@@ -296,8 +306,9 @@ export function JobsView() {
               onChange={(event) =>
                 setInputs({ ...inputs, minPay: event.target.value.replace(/\D/g, "") })
               }
-              placeholder="Any amount"
-              className={cn(FIELD_CLASS, "pl-20")}
+              placeholder="Desired monthly pay"
+              aria-describedby={inputs.minPay ? "jobs-pay-help" : undefined}
+              className={cn(FIELD_CLASS, "pl-12")}
             />
           </div>
           {filtersActive && (
@@ -307,6 +318,21 @@ export function JobsView() {
           )}
         </div>
       </div>
+
+      {inputs.minPay && (
+        <p id="jobs-pay-help" className="mb-4 text-sm text-muted-foreground">
+          Includes jobs whose pay range reaches this amount.
+        </p>
+      )}
+
+      {!resumePending && !canBestMatch && (
+        <p className="mb-4 text-sm text-muted-foreground">
+          {resume ? "Your resume must be ready to sort by best match." : BEST_MATCH_HINT}.{" "}
+          <Link href="/dashboard/applicant/resume" className="text-primary underline">
+            Go to My resume
+          </Link>
+        </p>
+      )}
 
       {waitingForResume ? (
         <div

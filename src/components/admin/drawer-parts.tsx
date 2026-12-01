@@ -1,7 +1,7 @@
 export function DrawerSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h3 className="mb-3 text-chip font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+      <h3 className="mb-3 font-sans text-chip font-semibold tracking-normal text-muted-foreground">
         {title}
       </h3>
       {children}

@@ -8,7 +8,7 @@ export default async function AdministratorDashboardPage() {
 
   return (
     <div>
-      <PageHeader title="Dashboard" description="Platform overview." action={<ExportMenu />} />
+      <PageHeader title="Dashboard" action={<ExportMenu />} />
       <AdminDashboard />
     </div>
   );

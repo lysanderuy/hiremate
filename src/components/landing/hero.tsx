@@ -27,27 +27,26 @@ export function Hero() {
       <div className="site-container grid grid-cols-1 items-center gap-12 min-[961px]:grid-cols-2 min-[961px]:gap-18 *:min-w-0">
         <div>
           <h1 className="text-hero font-bold">
-            Where AI Meets <span className="block text-primary">Career Potential</span>
+            See how your resume <span className="text-primary">fits the job.</span>
           </h1>
           <p className="mt-6 max-w-[540px] text-lead">
-            Resume analysis and job matching that helps applicants see where they fit, and helps
-            recruiters find the right people faster.
+            Compare your skills with a job listing and see the reasons behind your match score.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/signup"
+              href="/signup?role=applicant"
               className={cn(buttonVariants({ size: "lg" }), "max-[640px]:flex-[1_1_100%]")}
             >
-              Get Started
+              Create applicant account
             </Link>
             <Link
-              href="/signup?role=applicant"
+              href="/signup?role=recruiter"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "max-[640px]:flex-[1_1_100%]",
               )}
             >
-              Find your matches
+              Create recruiter account
             </Link>
           </div>
           <dl className="mt-12 flex flex-wrap gap-x-6 gap-y-4 border-t border-line pt-6 min-[641px]:gap-x-12">
@@ -69,7 +68,7 @@ export function Hero() {
         >
           <Card className="gap-0 p-5">
             <div className="mb-4 flex items-center gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-error-soft text-error">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
                 <FileText className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -78,8 +77,7 @@ export function Hero() {
                   Sample_Resume.pdf
                 </small>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-strong">
-                <span aria-hidden="true" className="size-2 rounded-full bg-strong" />
+              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
                 Complete
               </span>
             </div>

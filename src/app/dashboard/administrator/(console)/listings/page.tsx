@@ -13,7 +13,7 @@ export default async function AdministratorListingsPage({ searchParams }: PagePr
 
   return (
     <div>
-      <PageHeader title="Listings" description="Moderate listings across all statuses." />
+      <PageHeader title="Listings" />
       <ListingsView key={initialFilter ?? "all"} initialFilter={initialFilter} />
     </div>
   );

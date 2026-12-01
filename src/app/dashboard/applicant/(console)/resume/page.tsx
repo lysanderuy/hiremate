@@ -7,7 +7,7 @@ export default async function ApplicantResumePage() {
 
   return (
     <div>
-      <PageHeader title="My resume" description="You have one resume at a time." />
+      <PageHeader title="My resume" />
       <ResumeEditor />
     </div>
   );

@@ -55,7 +55,7 @@ function FilterChip({
       aria-pressed={pressed}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-10 items-center rounded-full border px-4 font-medium transition-colors",
+        "inline-flex h-10 items-center rounded-full border px-4 font-medium transition-colors max-sm:h-11",
         pressed
           ? "border-primary bg-primary-soft text-primary"
           : "border-line bg-white text-ink hover:border-muted-foreground",
@@ -105,7 +105,7 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter listings by status"
           className="inline-flex gap-1 rounded-md border border-line bg-white p-1"
         >
@@ -116,14 +116,14 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
               <button
                 key={key}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => {
                   setStatus(tab);
+                  if (tab !== undefined && tab !== "open") setNoApplications(false);
                   setPage(1);
                 }}
                 className={cn(
-                  "h-9 rounded-lg px-4 font-medium transition-colors max-sm:px-3",
+                  "h-10 rounded-lg px-4 font-medium transition-colors max-sm:h-11 max-sm:px-3",
                   selected ? "bg-primary-soft text-primary" : "text-text hover:bg-page",
                 )}
               >
@@ -131,7 +131,7 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
                 {data && (
                   <small
                     className={cn(
-                      "ml-1.5 font-medium",
+                      "ml-1.5 text-xs font-medium tabular-nums",
                       selected ? "text-primary" : "text-muted-foreground",
                     )}
                   >
@@ -142,7 +142,7 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
             );
           })}
         </div>
-        <div className="relative max-w-90 min-w-65 flex-1">
+        <div className="relative order-first min-w-0 basis-full sm:max-w-90 sm:min-w-65 sm:flex-1">
           <label htmlFor="listings-search" className="sr-only">
             Search listings
           </label>
@@ -160,7 +160,7 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
               setPage(1);
             }}
             placeholder="Search by title or company"
-            className={cn(FIELD_CLASS, "h-12 pl-10.5 sm:text-base")}
+            className={cn(FIELD_CLASS, "pl-10.5")}
           />
         </div>
       </div>
@@ -169,11 +169,12 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
         <FilterChip
           pressed={noApplications}
           onToggle={() => {
+            if (!noApplications) setStatus("open");
             setNoApplications((value) => !value);
             setPage(1);
           }}
         >
-          No applications
+          Open with no applications
         </FilterChip>
         <FilterChip
           pressed={preparing}
@@ -182,8 +183,13 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
             setPage(1);
           }}
         >
-          Preparing
+          Match preparing
         </FilterChip>
+        {(search || status || noApplications || preparing) && (
+          <Button variant="ghost" size="sm" onClick={clearFilters}>
+            Clear filters
+          </Button>
+        )}
       </div>
 
       {isPending ? (
@@ -198,10 +204,9 @@ export function ListingsView({ initialFilter }: { initialFilter: ListingsInitial
         <Card className="gap-0 py-0">
           {data.items.length === 0 ? (
             <div className="px-5 py-12 text-center">
-              <h3 className="mb-2 font-display text-lg font-semibold text-ink">
-                No listings match your search
+              <h3 className="mb-4 font-display text-base font-semibold text-ink">
+                No listings match your filters
               </h3>
-              <p className="mb-4">Try another status, title or company.</p>
               <Button type="button" variant="outline" onClick={clearFilters}>
                 Clear filters
               </Button>
