@@ -52,7 +52,7 @@ Identity and tone come from `brief.md`. The source of truth for token values is 
 | Placeholder  | `#98a2b3` | Input placeholder text only                                                                 |
 | Line         | `#e4e7ec` | Borders and dividers                                                                        |
 | Page         | `#f7f8fa` | Alternate section background                                                                |
-| Night        | `#0f172a` | Recruiter card and footer only                                                              |
+| Night        | `#0f172a` | Console navigation, recruiter card and footer                                               |
 
 **Supporting tokens**
 
@@ -84,7 +84,7 @@ The app is light only. `color-scheme` is `light` and there is no dark mode.
 - Green, amber and gray mean a score band and nothing else. Do not use them as general decoration, status colors for other things, or button colors.
 - Weak is gray, not red. A low score is information, not a failure.
 - Red (`#d92d20`, soft `#fef3f2`, strong `#b42318`) is used for form errors and failed actions, for rejected and removed status pills, and for destructive buttons and menu items. It is never used for a score.
-- One solid primary section per page. The rest is white or light gray. Use Night for the footer and the recruiter card only.
+- Use solid primary sparingly. Use Night for console navigation, the footer and the recruiter card.
 - No gradients on UI surfaces. The only gradient allowed is the faint primary-soft fade behind a hero.
 - Never carry meaning by color alone. A score always has its number and band name. Missing skills have a dashed border as well as lighter color.
 - Text on primary backgrounds uses white or `#e6e2ff`. Do not use primary text on dark navy.
@@ -119,8 +119,8 @@ The app is light only. `color-scheme` is `light` and there is no dark mode.
 **Rules**
 
 - Headings h1 to h3 carry -0.025em letter spacing globally.
-- Headlines are sentence case, except the hero line "Where AI Meets Career Potential".
-- Second line of the hero headline takes the primary color. Do this once per page.
+- Headlines are sentence case and describe the product or task in plain language.
+- Primary color may emphasize part of the hero headline once per page.
 - Use tabular numerals for scores and counts so they line up.
 - Line height: 1.1 for display, 1.5 for app text, 1.6 for landing body.
 - Keep paragraphs under about 70 characters per line.
@@ -228,7 +228,7 @@ The app is light only. `color-scheme` is `light` and there is no dark mode.
 
 **Layout**
 
-- Max content width 1120px with 24px gutters (16px on phones).
+- Public content is at most 1120px wide, with 24px gutters (16px on phones). Console content is at most 1240px wide to accommodate data-heavy views.
 - On desktop, each landing section is at least one screen tall with content centered.
 - Grids stack below 960px. Phone layouts keep 44px touch targets for primary actions and inputs; desktop controls are 40px (buttons 36px small, 44px large).
 
@@ -257,4 +257,3 @@ The app is light only. `color-scheme` is `light` and there is no dark mode.
 The rules above are the brand standard. These parts of the code still differ and should be brought in line:
 
 - Favicon and app icon: the mark-alone asset from section 1 is not yet the shipped favicon or app icon.
-- Error copy: `src/app/error.tsx` and `src/app/global-error.tsx` use "Something went wrong", which the tone table in section 4 rules out. Replace with a sentence that says what happened and what to do next.
